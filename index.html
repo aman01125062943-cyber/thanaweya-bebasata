@@ -41,9 +41,13 @@ p.sub{color:var(--muted);margin-bottom:20px;font-size:15px}
 .subject{background:linear-gradient(135deg,var(--bg2),var(--bg));border:1px solid var(--card-border);border-radius:20px;padding:22px;margin-bottom:34px}
 .subject h3{font-size:19px;color:var(--teal);margin-bottom:4px}
 html[data-theme="dark"] .subject h3{color:#7fd8d3}
-.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:16px}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:18px;margin-top:16px}
 .lesson{background:var(--card);border:1px solid var(--card-border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.lesson video{width:100%;aspect-ratio:9/16;max-height:420px;background:#000;object-fit:cover}
+.lesson video{width:100%;aspect-ratio:9/16;background:#000;object-fit:contain}
+.lesson{position:relative;scroll-margin-top:16px}
+.num{display:none;position:absolute;top:12px;right:12px;z-index:2;background:var(--gold);color:#1a1a1a;font-weight:800;border-radius:999px;padding:2px 14px;font-size:14px}
+.btnrow.nav a.btn,.btnrow.nav span.btn{font-size:12.5px;padding:8px 4px}
+span.btn.ghost{opacity:.45;border:1px dashed var(--card-border);text-align:center;border-radius:12px;flex:1}
 .lesson .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .lesson h4{font-size:16.5px;font-weight:800}
 .lesson .desc{font-size:13.5px;color:var(--muted);flex:1}
@@ -75,8 +79,8 @@ footer .fbrand{color:var(--gold);font-weight:800}
     <h1>افهم درسك في <span class="hl">دقيقة</span>،<br>وخُد <span class="hl">الملخص PDF</span> مجانًا</h1>
     <p>حلقات شرح متحركة بالصوت والصورة لمنهج الثانوية العامة، خطوة بخطوة وبالأمثلة اللي بتيجي في الامتحان. اضغط على الحلقة، اتفرج، وحمّل الملخص على طول.</p>
     <div class="stats">
-      <div class="stat"><b>٣</b>حلقات متاحة</div>
-      <div class="stat"><b>٣</b>ملخصات PDF</div>
+      <div class="stat"><b>٤</b>حلقات متسلسلة</div>
+      <div class="stat"><b>٤</b>ملخصات PDF</div>
       <div class="stat"><b>١</b>مادة (البداية)</div>
     </div>
   </section>
@@ -85,34 +89,51 @@ footer .fbrand{color:var(--gold);font-weight:800}
   <p class="sub">بنبدأ بالرياضيات (التفاضل) — وباقي المواد جاية ورا بعض.</p>
 
   <div class="subject">
-    <h3>الرياضيات • الصف الثالث الثانوي</h3>
-    <p class="sub" style="margin-bottom:0">وحدة التفاضل: النهايات، الاشتقاق، والتطبيقات.</p>
+    <h3>الرياضيات • الصف الثالث الثانوي • سلسلة عقل رقمي</h3>
+    <p class="sub" style="margin-bottom:0">سلسلة مرتبة من ٤ حلقات، ابدأ من الحلقة ١ واتنقل للحلقة اللي بعدها.</p>
     <div class="lessons">
-      <div class="lesson">
-        <video controls preload="none" poster="assets/ep1_poster.jpg" src="videos/ep1.mp4"></video>
+      <div class="lesson" id="ep1">
+        <div class="num">الحلقة 1</div>
+        <video controls preload="none" playsinline poster="assets/ep1_poster.jpg" src="videos/ep1.mp4" data-n="1"></video>
         <div class="body">
-          <h4>الحلقة ١: النهايات من الصفر</h4>
-          <div class="desc">معنى النهاية، وقاعدة الحل الثابتة: تعويض، ولو صفر على صفر تحليل واختصار — بمثال محلول.</div>
+          <h4>الحلقة 1: ذاكر بالذكاء الاصطناعي</h4>
+          <div class="desc">إزاي تستخدم الذكاء الاصطناعي كمدرس خصوصي: اشرح خطوة، أسئلة تدريب، راجع حلّك، وملخص الدرس. مع أوامر جاهزة تنسخها.</div>
+          <div class="kw">كلمة الحلقة على فيسبوك: <b>ذكاء</b></div>
+          <div class="btnrow"><a class="btn pdf" href="pdfs/ep1_ai_study.pdf" download>⬇ ملخص PDF</a></div>
+          <div class="btnrow nav"><span class="btn ghost">أول حلقة</span><a class="btn watch" href="#ep2">الحلقة التالية (2) ◀</a></div>
+        </div>
+      </div>
+      <div class="lesson" id="ep2">
+        <div class="num">الحلقة 2</div>
+        <video controls preload="none" playsinline poster="assets/ep2_poster.jpg" src="videos/ep2.mp4" data-n="2"></video>
+        <div class="body">
+          <h4>الحلقة 2: النهايات</h4>
+          <div class="desc">معنى النهاية، وقاعدة الحل الثابتة: تعويض، ولو صفر على صفر تحليل واختصار، بمثال محلول.</div>
           <div class="kw">كلمة الحلقة على فيسبوك: <b>تفاضل</b></div>
-          <div class="btnrow"><a class="btn pdf" href="pdfs/ep1_limits.pdf" download>⬇ ملخص PDF</a></div>
+          <div class="btnrow"><a class="btn pdf" href="pdfs/ep2_limits.pdf" download>⬇ ملخص PDF</a></div>
+          <div class="btnrow nav"><a class="btn watch" href="#ep1">▶ الحلقة السابقة (1)</a><a class="btn watch" href="#ep3">الحلقة التالية (3) ◀</a></div>
         </div>
       </div>
-      <div class="lesson">
-        <video controls preload="none" poster="assets/ep2_poster.jpg" src="videos/ep2.mp4"></video>
+      <div class="lesson" id="ep3">
+        <div class="num">الحلقة 3</div>
+        <video controls preload="none" playsinline poster="assets/ep3_poster.jpg" src="videos/ep3.mp4" data-n="3"></video>
         <div class="body">
-          <h4>الحلقة ٢: كل قواعد الاشتقاق</h4>
-          <div class="desc">قاعدة القوة، مشتقة الثابت، والجمع — إزاي تشتق أي كثيرة حدود في ثواني.</div>
+          <h4>الحلقة 3: قواعد الاشتقاق</h4>
+          <div class="desc">المشتقة وميل المماس، قاعدة القوة، مشتقة الثابت، والجمع، إزاي تشتق أي كثيرة حدود في ثواني.</div>
           <div class="kw">كلمة الحلقة على فيسبوك: <b>اشتقاق</b></div>
-          <div class="btnrow"><a class="btn pdf" href="pdfs/ep2_derivatives.pdf" download>⬇ ملخص PDF</a></div>
+          <div class="btnrow"><a class="btn pdf" href="pdfs/ep3_derivatives.pdf" download>⬇ ملخص PDF</a></div>
+          <div class="btnrow nav"><a class="btn watch" href="#ep2">▶ الحلقة السابقة (2)</a><a class="btn watch" href="#ep4">الحلقة التالية (4) ◀</a></div>
         </div>
       </div>
-      <div class="lesson">
-        <video controls preload="none" poster="assets/ep3_poster.jpg" src="videos/ep3.mp4"></video>
+      <div class="lesson" id="ep4">
+        <div class="num">الحلقة 4</div>
+        <video controls preload="none" playsinline poster="assets/ep4_poster.jpg" src="videos/ep4.mp4" data-n="4"></video>
         <div class="body">
-          <h4>الحلقة ٣: القيم العظمى والصغرى</h4>
-          <div class="desc">السؤال المضمون في الامتحان: خطوات ثابتة بالمشتقة وجدول الإشارة، بمثال محلول.</div>
+          <h4>الحلقة 4: القيم العظمى والصغرى</h4>
+          <div class="desc">السؤال المتكرر في الامتحان: المشتقة بصفر، جدول الإشارة، ونوع كل نقطة، بمثال محلول.</div>
           <div class="kw">كلمة الحلقة على فيسبوك: <b>عظمى</b></div>
-          <div class="btnrow"><a class="btn pdf" href="pdfs/ep3_minmax.pdf" download>⬇ ملخص PDF</a></div>
+          <div class="btnrow"><a class="btn pdf" href="pdfs/ep4_minmax.pdf" download>⬇ ملخص PDF</a></div>
+          <div class="btnrow nav"><a class="btn watch" href="#ep3">▶ الحلقة السابقة (3)</a><span class="btn ghost">آخر حلقة حاليًا</span></div>
         </div>
       </div>
     </div>
@@ -138,6 +159,10 @@ var b=document.getElementById('themeBtn'),h=document.documentElement;
 function paint(){b.textContent=h.getAttribute('data-theme')==='dark'?'☀️ وضع نهاري':'🌙 وضع ليلي';}
 b.onclick=function(){h.setAttribute('data-theme',h.getAttribute('data-theme')==='dark'?'light':'dark');paint();};
 paint();
+document.querySelectorAll('video[data-n]').forEach(function(v){v.addEventListener('ended',function(){
+  var nx=document.getElementById('ep'+(parseInt(v.dataset.n)+1));
+  if(nx){nx.scrollIntoView({behavior:'smooth'});var nv=nx.querySelector('video');nv.play().catch(function(){});}
+});});
 </script>
 </body>
 </html>
