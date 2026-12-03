@@ -1,0 +1,10 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>إحصائيات الزيارات</title>
+<style>body{font-family:system-ui,sans-serif;background:#0a1428;color:#fff;text-align:center;padding:40px}.c{display:inline-block;margin:12px;padding:24px 36px;background:#12234380;border:1px solid #233a5e;border-radius:16px}.n{font-size:48px;font-weight:bold;color:#e9c98a}small{color:#9fc3d8}</style></head><body>
+<h1>إحصائيات زيارات الموقع</h1>
+<div class="c"><div class="n" id="v">...</div>مرات فتح الصفحة</div><div class="c"><div class="n" id="u">...</div>زوار فريدين (جهاز/متصفح)</div><div class="c"><div class="n" id="t">...</div>زيارات النهاردة</div>
+<p><small>أرقام حقيقية بتتعد عند فتح الصفحة الرئيسية. الزائر الفريد = متصفح لأول مرة. فتح صفحة الإحصائيات مش بيتعد.</small></p>
+<script>
+var G='https://abacus.jasoncameron.dev/get/thanaweya-bebasata-aql/';
+function g(k,id){fetch(G+k).then(function(r){return r.json()}).then(function(j){document.getElementById(id).textContent=j.value}).catch(function(){document.getElementById(id).textContent='0'});}
+g('visits','v');g('unique','u');g('day-'+new Date().toISOString().slice(0,10),'t');
+</script></body></html>

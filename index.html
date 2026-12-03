@@ -186,5 +186,14 @@ document.querySelectorAll('video[data-n]').forEach(function(v){v.addEventListene
   if(nx){nx.scrollIntoView({behavior:'smooth'});var nv=nx.querySelector('video');nv.play().catch(function(){});}
 });});
 </script>
+<script>
+(function(){var B='https://abacus.jasoncameron.dev/hit/thanaweya-bebasata-aql/';
+function hit(k){try{fetch(B+k,{mode:'cors',keepalive:true}).catch(function(){});}catch(e){}}
+hit('visits');
+try{var d=new Date().toISOString().slice(0,10);
+if(!localStorage.getItem('tb_seen')){localStorage.setItem('tb_seen','1');hit('unique');}
+if(localStorage.getItem('tb_day')!==d){localStorage.setItem('tb_day',d);hit('day-'+d);}}catch(e){}
+})();
+</script>
 </body>
 </html>
