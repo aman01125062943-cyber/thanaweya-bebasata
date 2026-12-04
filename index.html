@@ -79,8 +79,8 @@ footer .fbrand{color:var(--gold);font-weight:800}
     <h1>افهم درسك في <span class="hl">دقيقة</span>،<br>وخُد <span class="hl">الملخص PDF</span> مجانًا</h1>
     <p>حلقات شرح متحركة بالصوت والصورة لمنهج الثانوية العامة، خطوة بخطوة وبالأمثلة اللي بتيجي في الامتحان. اضغط على الحلقة، اتفرج، وحمّل الملخص على طول.</p>
     <div class="stats">
-      <div class="stat"><b>٤</b>حلقات متسلسلة</div>
-      <div class="stat"><b>٤</b>ملخصات PDF</div>
+      <div class="stat"><b id="cnt-eps">٦</b>حلقات متسلسلة</div>
+      <div class="stat"><b id="cnt-pdfs">٦</b>ملخصات PDF</div>
       <div class="stat"><b>١</b>مادة (البداية)</div>
     </div>
   </section>
@@ -90,7 +90,7 @@ footer .fbrand{color:var(--gold);font-weight:800}
 
   <div class="subject">
     <h3>الرياضيات • الصف الثالث الثانوي • سلسلة عقل رقمي</h3>
-    <p class="sub" style="margin-bottom:0">سلسلة مرتبة من ٤ حلقات، ابدأ من الحلقة ١ واتنقل للحلقة اللي بعدها.</p>
+    <p class="sub" style="margin-bottom:0">سلسلة مرتبة من <span id="cnt-eps2">٦</span> حلقات، ابدأ من الحلقة ١ واتنقل للحلقة اللي بعدها.</p>
     <div class="lessons">
       <div class="lesson" id="ep1">
         <div class="num">الحلقة 1</div>
@@ -176,6 +176,11 @@ footer .fbrand{color:var(--gold);font-weight:800}
     شرح متحرك لمنهج الثانوية العامة • كل حلقة معاها ملخص PDF مجاني • تابعنا ولايك
   </footer>
 </div>
+<script>
+(function(){var ar=function(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+var e=document.querySelectorAll('.lessons .lesson').length,p=document.querySelectorAll('.lessons a.btn.pdf').length;
+[['cnt-eps',e],['cnt-eps2',e],['cnt-pdfs',p]].forEach(function(x){var el=document.getElementById(x[0]);if(el)el.textContent=ar(x[1])});})();
+</script>
 <script>
 var b=document.getElementById('themeBtn'),h=document.documentElement;
 function paint(){b.textContent=h.getAttribute('data-theme')==='dark'?'☀️ وضع نهاري':'🌙 وضع ليلي';}
